@@ -7,150 +7,122 @@
 <title>Concepts | 50 Eggs Hospitality Group</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
 <style>
-:root{--bg:#0f0f0f;--surface:#1a1a1a;--card:#222;--ink:#f0ede8;--accent:#e8572a;--muted:rgba(240,237,232,.5);--head:"Archivo Black",sans-serif;--body:"DM Sans",sans-serif;--ease:cubic-bezier(.25,.46,.45,.94)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-style:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:var(--accent);color:#fff}
-.wrap{max-width:1400px;margin:0 auto;padding:0 40px}
+:root{--bg:#f7f2ed;--ink:#313130;--white:#fff;--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--ease:cubic-bezier(.25,1,.5,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-style:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}::selection{background:var(--ink);color:var(--bg)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:var(--bg);transition:transform .5s var(--ease)}.nav.hide{transform:translateY(-101%)}
+.nav-logo img{height:36px;width:auto}
+.nav-toggle{width:28px;height:18px;position:relative;z-index:200;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}.nav-toggle span{display:block;height:1.5px;background:var(--ink);transition:transform .4s var(--ease),opacity .3s}
+body.menu-open .nav-toggle span:nth-child(1){transform:translateY(8.25px) rotate(45deg)}body.menu-open .nav-toggle span:nth-child(2){opacity:0}body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-8.25px) rotate(-45deg)}
+.fs-menu{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}body.menu-open .fs-menu{opacity:1;pointer-events:all}
+.fs-menu-inner{text-align:center}.fs-menu-inner a{display:block;font-family:var(--serif);font-size:clamp(32px,5vw,48px);font-weight:400;padding:6px 0;opacity:0;transform:translateY(16px);transition:opacity .4s var(--ease),transform .4s var(--ease),color .3s}body.menu-open .fs-menu-inner a{opacity:1;transform:none}.fs-menu-inner a:hover{opacity:.5}
+.fs-sub{display:flex;gap:20px;justify-content:center;margin-top:-2px;margin-bottom:10px}.fs-sub a{font-family:var(--sans)!important;font-size:14px!important;color:rgba(49,49,48,.45)!important;letter-spacing:.03em}.fs-sub a:hover{color:var(--ink)!important;opacity:1!important}
 
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;background:rgba(15,15,15,.95);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(240,237,232,.06)}
-.nav-logo img{height:32px;filter:brightness(0) invert(1)}
-.nav-links{display:flex;gap:32px}
-.nav-links a{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;opacity:.7;transition:opacity .3s,color .3s}
-.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--accent)}
-.nav-cta{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:10px 24px;border:1px solid var(--accent);color:var(--accent);transition:background .3s,color .3s}
-.nav-cta:hover{background:var(--accent);color:#fff}
-.nav-mobile{display:none;width:28px;height:20px;position:relative;z-index:50}
-.nav-mobile span{display:block;width:100%;height:2px;background:var(--ink);position:absolute;left:0;transition:transform .3s,top .3s,opacity .2s}
-.nav-mobile span:nth-child(1){top:0}.nav-mobile span:nth-child(2){top:9px}.nav-mobile span:nth-child(3){top:18px}
-body.menu-open .nav-mobile span:nth-child(1){top:9px;transform:rotate(45deg)}body.menu-open .nav-mobile span:nth-child(2){opacity:0}body.menu-open .nav-mobile span:nth-child(3){top:9px;transform:rotate(-45deg)}
-.mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transform:translateY(-100%);transition:transform .5s var(--ease)}
-body.menu-open .mobile-menu{transform:none}
-.mobile-menu a{font-family:var(--head);font-size:36px;text-transform:uppercase}
+.page-hero{padding:clamp(140px,18vw,200px) 24px clamp(40px,6vw,60px);text-align:center}
+.page-hero .eyebrow{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(49,49,48,.4);margin-bottom:16px}
+.page-hero h1{font-family:var(--serif);font-size:clamp(42px,6vw,72px);font-weight:400}
+.page-hero p{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,22px);max-width:600px;margin:20px auto 0;color:rgba(49,49,48,.55)}
 
-.rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
-.stagger .rv:nth-child(2){transition-delay:.1s}.stagger .rv:nth-child(3){transition-delay:.2s}.stagger .rv:nth-child(4){transition-delay:.3s}.stagger .rv:nth-child(5){transition-delay:.35s}
+.brands{max-width:1200px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(49,49,48,.12)}
+.brand-card{border-bottom:1px solid rgba(49,49,48,.12);padding:40px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.brand-card:nth-child(odd){border-right:1px solid rgba(49,49,48,.12)}
+.brand-card img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:24px;transition:transform .6s var(--ease)}.brand-card:hover img{transform:scale(1.03)}
+.brand-card h3{font-family:var(--serif);font-size:clamp(20px,2.5vw,28px);font-weight:400;margin-bottom:6px}
+.brand-card .tagline{font-size:13px;font-style:italic;color:rgba(49,49,48,.5)}
 
-.page-hero{padding:140px 0 60px;text-align:center}
-.page-hero .label{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-.page-hero h1{font-family:var(--head);font-size:clamp(48px,7vw,96px);text-transform:uppercase;line-height:.95}
+.cta-band{background:var(--ink);color:var(--bg);padding:clamp(80px,10vw,140px) 24px;text-align:center}
+.cta-band h2{font-family:var(--serif);font-size:clamp(36px,5vw,56px);font-weight:400;margin-bottom:16px}
+.cta-band p{max-width:600px;margin:0 auto 32px;font-size:15px;line-height:1.7;opacity:.6}
+.btn-cta{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);border:1px solid rgba(247,242,237,.3);padding:16px 40px;transition:background .3s,color .3s}.btn-cta:hover{background:var(--bg);color:var(--ink)}
 
-.concepts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:40px 0 100px}
-.c-card{position:relative;aspect-ratio:3/4;overflow:hidden}
-.c-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.c-card:hover img{transform:scale(1.06)}
-.c-card .info{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,15,15,.85) 0%,transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
-.c-card .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;font-weight:500}
-.c-card h3{font-family:var(--head);font-size:clamp(24px,3vw,36px);text-transform:uppercase;margin-bottom:6px}
-.c-card p{font-size:14px;color:var(--muted);max-width:320px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
-.c-card:hover p{opacity:1;transform:none}
-.c-card.featured{grid-column:span 2;aspect-ratio:21/9}
-.new-badge{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;margin-left:8px;vertical-align:middle}
+.footer{background:var(--ink);color:var(--bg);padding:60px 48px 28px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:40px;border-bottom:1px solid rgba(247,242,237,.08)}.foot-logo img{height:28px;filter:brightness(0) invert(1)}
+.foot-links{display:flex;gap:48px}.foot-col h4{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,242,237,.35);margin-bottom:14px}.foot-col a{display:block;font-size:14px;padding:3px 0;color:rgba(247,242,237,.55);transition:color .3s}.foot-col a:hover{color:var(--bg)}
+.foot-bottom{display:flex;justify-content:space-between;padding-top:20px;font-size:12px;color:rgba(247,242,237,.2)}
 
-.prev{padding:100px 0;background:var(--surface);border-top:1px solid rgba(240,237,232,.06)}
-.prev .label{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-.prev h2{font-family:var(--head);font-size:clamp(28px,3.5vw,44px);text-transform:uppercase;margin-bottom:48px}
-.prev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.prev-card{position:relative;aspect-ratio:3/4;overflow:hidden}
-.prev-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4);opacity:.7;transition:all .5s var(--ease)}
-.prev-card:hover img{filter:none;opacity:1}
-.prev-card .info{position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(transparent,rgba(15,15,15,.8))}
-.prev-card h3{font-family:var(--head);font-size:16px;text-transform:uppercase;margin-bottom:4px}
-.prev-card p{font-size:13px;color:var(--muted)}
-
-.footer{background:var(--bg);padding:60px 0 28px;border-top:1px solid rgba(240,237,232,.06)}
-.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(240,237,232,.06)}
-.foot-logo img{height:32px;filter:brightness(0) invert(1);margin-bottom:14px}
-.foot-tag{font-size:14px;color:var(--muted);max-width:280px;line-height:1.6}
-.foot-col h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
-.foot-col a{display:block;font-size:14px;padding:3px 0;color:var(--muted);transition:color .2s}
-.foot-col a:hover{color:var(--ink)}
-.foot-bottom{display:flex;justify-content:space-between;padding-top:20px;font-size:12px;color:rgba(240,237,232,.25)}
-
-@media(max-width:1024px){.nav-links{display:none}.nav-mobile{display:block}.concepts-grid{grid-template-columns:1fr}.c-card.featured{grid-column:auto;aspect-ratio:3/4}.prev-grid{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:768px){.wrap{padding:0 20px}.prev-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.nav{padding:0 20px}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.nav{padding:0 24px}.brands{grid-template-columns:1fr}.brand-card:nth-child(odd){border-right:none}.foot-top{flex-direction:column;gap:32px}.foot-links{flex-wrap:wrap;gap:32px}}
+@media(max-width:600px){.foot-links{flex-direction:column;gap:24px}.footer{padding:40px 24px 20px}}
 </style>
 </head>
 <body>
-
-<nav class="nav">
-<a href="index.html" class="nav-logo"><img src="../img/50%20Eggs%20NEW%20LOGO%20blue.webp" alt="50 Eggs"/></a>
-<div class="nav-links">
-<a href="about.html">About</a>
-<a href="concepts.html" class="active">Concepts</a>
-<a href="services.html">Services</a>
-<a href="concepts/champions.html">Champions</a>
+<header class="nav" id="nav">
+<a href="index.html" class="nav-logo"><img src="../img/50%20Eggs%20NEW%20LOGO%20blue.webp" alt="50 Eggs Hospitality Group"/></a>
+<button class="nav-toggle" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="fs-menu"><div class="fs-menu-inner">
+<a href="about.html">Discover 50 Eggs</a><a href="about.html">Our Story</a><a href="about.html">Leadership</a>
+<a href="concepts.html">Concepts</a>
+<div class="fs-sub"><a href="concepts/wakuda.html">Wakuda</a><a href="concepts/chica.html">Chica</a><a href="concepts/spring-chicken.html">Spring Chicken</a><a href="concepts/bonano-pizza.html">Bonano Pizza</a><a href="concepts/champions.html">Champions</a></div>
+<a href="services.html">Studios</a>
+<div class="fs-sub"><a href="services.html">Corporate Dining</a><a href="services.html">Hospitality Consulting</a><a href="services.html">Sports &amp; Venues</a><a href="services.html">Concept Development</a></div>
 <a href="contact.html">Contact</a>
-</div>
-<a href="contact.html" class="nav-cta">Let&rsquo;s Talk</a>
-<button class="nav-mobile" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
-</nav>
-<div class="mobile-menu"><a href="about.html">About</a><a href="concepts.html">Concepts</a><a href="services.html">Services</a><a href="concepts/champions.html">Champions</a><a href="contact.html">Contact</a></div>
+</div></div>
 
 <section class="page-hero rv">
-<p class="label">Our Portfolio</p>
-<h1>The Concepts</h1>
+<p class="eyebrow">Our Portfolio</p>
+<h1>Concepts</h1>
+<p>Rooted in culture and community, each concept tells its own story.</p>
 </section>
 
-<section class="wrap">
-<div class="concepts-grid stagger">
-<a href="concepts/wakuda.html" class="c-card rv">
+<div class="brands">
+<a href="concepts/wakuda.html" class="brand-card rv">
 <img src="../img/WAKUDA/WAKUDA%20Images%20for%20Concept%20Page%20Carousel/image%201.webp" alt="Wakuda" loading="lazy"/>
-<div class="info"><span class="tag">Japanese &bull; Peruvian</span><h3>Wakuda</h3><p>Nikkei fine dining by Chef Nando Chang. Omakase, robata and an award-winning cocktail program in Miami Beach.</p></div>
+<h3>Wakuda</h3>
+<span class="tagline">Pan-Asian &amp; Vibrant</span>
 </a>
-<a href="concepts/chica.html" class="c-card rv">
+<a href="concepts/chica.html" class="brand-card rv">
 <img src="../img/CHICA/CHICA%20Images%20for%20Concept%20Page%20Carousel/image%201.webp" alt="Chica" loading="lazy"/>
-<div class="info"><span class="tag">Latin Cuisine</span><h3>Chica</h3><p>Bold Latin flavors from Chef Lorena Garcia across Miami, Las Vegas and Aspen.</p></div>
+<h3>Chica</h3>
+<span class="tagline">Bold &amp; Latin-Inspired</span>
 </a>
-<a href="concepts/spring-chicken.html" class="c-card rv">
-<img src="../img/sPRING%20Chicken/DSC02543.webp" alt="Spring Chicken" loading="lazy"/>
-<div class="info"><span class="tag">Rotisserie &bull; Comfort</span><h3>Spring Chicken</h3><p>Rotisserie-driven comfort food. Casual, craveable, community-focused in the heart of Miami.</p></div>
+<a href="concepts/spring-chicken.html" class="brand-card rv">
+<img src="../img/sPRING%20Chicken/DSC02521.webp" alt="Spring Chicken" loading="lazy"/>
+<h3>Spring Chicken</h3>
+<span class="tagline">Fresh &amp; Wholesome</span>
 </a>
-<a href="concepts/bonano-pizza.html" class="c-card rv">
-<img src="../img/Homepage/Hero%20Carousel/image%205.webp" alt="Bonano Pizza" loading="lazy"/>
-<div class="info"><span class="tag">Pizza &bull; Cocktails</span><h3>Bonano Pizza</h3><p>New York-style pies, family recipes and craft cocktails in the heart of Miami.</p></div>
+<a href="concepts/bonano-pizza.html" class="brand-card rv">
+<img src="../img/Homepage/multi-concept%20hospitality%20group%20section/image%201.webp" alt="Bonano Pizza" loading="lazy"/>
+<h3>Bonano Pizza</h3>
+<span class="tagline">Artisanal &amp; Rustic</span>
 </a>
-<a href="concepts/champions.html" class="c-card featured rv">
-<img src="../img/Homepage/Hero%20Carousel/image%203.webp" alt="Champions Sport Kitchen" loading="lazy"/>
-<div class="info"><span class="tag">Sports &bull; Chef-Driven</span><h3>Champions Sport Kitchen<span class="new-badge">Now Open</span></h3><p>Where live sports meets chef-driven dining. Premium bar, big screens, elevated food. The newest 50 Eggs concept.</p></div>
+<a href="concepts/champions.html" class="brand-card rv">
+<img src="../img/Homepage/multi-concept%20hospitality%20group%20section/image%203.webp" alt="Champions" loading="lazy"/>
+<h3>Champions</h3>
+<span class="tagline">Sports &amp; Social</span>
+</a>
+<a href="#" class="brand-card rv">
+<img src="../img/Homepage/multi-concept%20hospitality%20group%20section/image%205.webp" alt="More Concepts" loading="lazy"/>
+<h3>More Coming Soon</h3>
+<span class="tagline">New concepts in development</span>
 </a>
 </div>
-</section>
 
-<section class="prev rv">
-<div class="wrap">
-<p class="label">Legacy</p>
-<h2>Previous Concepts</h2>
-<div class="prev-grid stagger">
-<div class="prev-card rv"><img src="../img/Homepage/Hero%20Carousel/image%206.webp" alt="Yardbird" loading="lazy"/><div class="info"><h3>Yardbird</h3><p>Southern Table &amp; Bar</p></div></div>
-<div class="prev-card rv"><img src="../img/Homepage/Hero%20Carousel/image%207.webp" alt="Lime Fresh" loading="lazy"/><div class="info"><h3>Lime Fresh</h3><p>Mexican Grill</p></div></div>
-<div class="prev-card rv"><img src="../img/Homepage/Hero%20Carousel/image%208.webp" alt="Swine" loading="lazy"/><div class="info"><h3>Swine</h3><p>Southern Saloon</p></div></div>
-<div class="prev-card rv"><img src="../img/Homepage/Hero%20Carousel/image%209.webp" alt="Khong River House" loading="lazy"/><div class="info"><h3>Khong River House</h3><p>Thai Kitchen</p></div></div>
-</div>
-</div>
+<section class="cta-band rv">
+<h2>Partner With Us</h2>
+<p>Interested in bringing a 50 Eggs concept to your property? Let's talk.</p>
+<a href="contact.html" class="btn-cta">Get In Touch</a>
 </section>
 
 <footer class="footer">
-<div class="wrap">
-<div class="foot-grid">
-<div><div class="foot-logo"><img src="../img/50%20Eggs%20NEW%20LOGO%20blue.webp" alt="50 Eggs"/></div><p class="foot-tag">Multi-concept hospitality group headquartered in Miami. Building restaurant brands since 2001.</p></div>
+<div class="foot-top">
+<div class="foot-logo"><a href="index.html"><img src="../img/50%20Eggs%20NEW%20LOGO%20blue.webp" alt="50 Eggs"/></a></div>
+<div class="foot-links">
 <div class="foot-col"><h4>Concepts</h4><a href="concepts/wakuda.html">Wakuda</a><a href="concepts/chica.html">Chica</a><a href="concepts/spring-chicken.html">Spring Chicken</a><a href="concepts/bonano-pizza.html">Bonano Pizza</a><a href="concepts/champions.html">Champions</a></div>
-<div class="foot-col"><h4>Services</h4><a href="services.html">Corporate Dining</a><a href="services.html">Hospitality Consulting</a><a href="services.html">Sports &amp; Venues</a></div>
+<div class="foot-col"><h4>Studios</h4><a href="services.html">Corporate Dining</a><a href="services.html">Hospitality Consulting</a><a href="services.html">Sports &amp; Venues</a></div>
 <div class="foot-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.instagram.com/50eggsinc/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/50-eggs-hospitality-group" target="_blank" rel="noopener">LinkedIn</a></div>
 </div>
-<div class="foot-bottom"><span>&copy; 2024 50 Eggs Hospitality Group</span><span>Miami, FL</span></div>
 </div>
+<div class="foot-bottom"><span>&copy; 2024 50 Eggs Hospitality Group</span><span>Miami, FL</span></div>
 </footer>
 
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#')e.preventDefault()});
 document.getElementById('menuBtn').addEventListener('click',function(){document.body.classList.toggle('menu-open')});
-var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in')}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+var last=0,nav=document.getElementById('nav');window.addEventListener('scroll',function(){var y=window.scrollY;nav.classList.toggle('hide',y>last&&y>80);last=y});
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(function(el){obs.observe(el)});
 </script>
 </body>
