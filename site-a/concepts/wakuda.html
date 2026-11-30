@@ -38,6 +38,7 @@ img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{l
 .header.scrolled{background:var(--bg)}.header.hide{transform:translateY(-100%)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:var(--max)}
 .header-logo img{height:40px;width:auto}
+.header-nav{display:none;align-items:center;gap:28px}.header-nav a{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);transition:opacity .2s}.header-nav a:hover{opacity:.5}@media(min-width:1025px){.header-nav{display:flex}}
 .hamburger{width:24px;height:14px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;z-index:200}
 .hamburger span{display:block;height:1.5px;background:var(--ink);transition:transform .3s ease,opacity .2s}
 body.menu-open .hamburger span:nth-child(1){transform:translateY(6.25px) rotate(45deg)}
@@ -62,7 +63,7 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 .concept-hero .tagline{font-style:italic;opacity:.7;margin-top:8px}
 
 /* INTRO */
-.concept-intro{max-width:800px;margin:0 auto;padding:80px var(--pad);text-align:center}
+.concept-intro{max-width:800px;margin:0 auto;padding:80px var(--pad);text-align:center;border-top:1px solid rgba(49,49,48,.1)}
 .concept-intro p{font-family:var(--serif);font-style:italic}
 
 /* GALLERY */
@@ -98,8 +99,8 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 
 .rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
 
-@media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}.gallery .wide{grid-column:span 1}.concept-details{grid-template-columns:1fr}.oc-grid{grid-template-columns:1fr 1fr}.foot-top{flex-direction:column;gap:32px}.foot-links{flex-wrap:wrap;gap:32px}}
-@media(max-width:600px){.gallery{grid-template-columns:1fr}.oc-grid{grid-template-columns:1fr}.foot-links{flex-direction:column;gap:20px}.footer{padding:40px var(--pad) 16px}}
+@media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}.gallery .wide{grid-column:span 1}.concept-details{grid-template-columns:1fr}.oc-grid{grid-template-columns:1fr 1fr}.foot-links{flex-direction:column;gap:12px;align-items:center}}
+@media(max-width:600px){.gallery{grid-template-columns:1fr}.oc-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -153,19 +154,7 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 </div>
 </div>
 
-<footer class="footer">
-<div class="footer-inner">
-<div class="foot-top">
-<div class="foot-logo"><a href="../index.html"><img src="../../img/50%20Eggs%20NEW%20LOGO%20blue.webp" alt="50 Eggs"/></a></div>
-<div class="foot-links">
-<div class="foot-col"><h4>Concepts</h4><a href="wakuda.html">Wakuda</a><a href="chica.html">Chica</a><a href="spring-chicken.html">Spring Chicken</a><a href="bonano-pizza.html">Bonano Pizza</a><a href="champions.html">Champions</a></div>
-<div class="foot-col"><h4>Studios</h4><a href="../services.html">Corporate Dining</a><a href="../services.html">Hospitality Consulting</a><a href="../services.html">Sports &amp; Venues</a></div>
-<div class="foot-col"><h4>Company</h4><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="https://www.instagram.com/50eggsinc/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/50-eggs-hospitality-group" target="_blank" rel="noopener">LinkedIn</a></div>
-</div>
-</div>
-<div class="foot-bottom"><span>&copy; 2024 50 Eggs Hospitality Group</span><span>Miami, FL</span></div>
-</div>
-</footer>
+<footer class="footer"><div class="footer-inner"><div class="foot-links"><a href="../coming-soon.html">Contact</a><a href="../about.html">About</a><a href="../concepts.html">Concepts</a><a href="../coming-soon.html">Studios</a></div><div class="foot-social"><a href="https://www.instagram.com/50eggsinc/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/50-eggs-hospitality-group" target="_blank" rel="noopener">LinkedIn</a></div><div class="foot-logo"><a href="../index.html"><img src="../../img/50%20Eggs%20NEW%20LOGO%20blue.webp" alt="50 Eggs"/></a></div><p class="foot-copy">\&copy; 50 Eggs Hospitality Group 2024</p></div></footer>
 
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#')e.preventDefault()});

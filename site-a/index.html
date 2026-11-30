@@ -45,12 +45,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s-20{font-size:20px;line-height:32px;letter-spacing:-.03em}
 }
 
-/* HEADER (ennismore-style: logo left, hamburger right) */
+/* HEADER */
 .header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:center;height:72px;padding:0 var(--pad);background:transparent;transition:background .3s,transform .4s ease}
 .header.scrolled{background:var(--bg)}
 .header.hide{transform:translateY(-100%)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:var(--max)}
 .header-logo img{height:40px;width:auto}
+.header-nav{display:none;align-items:center;gap:28px}
+.header-nav a{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);transition:opacity .2s}
+.header-nav a:hover{opacity:.5}
+@media(min-width:1025px){.header-nav{display:flex}}
 .hamburger{width:24px;height:14px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;z-index:200}
 .hamburger span{display:block;height:1.5px;background:var(--ink);transition:transform .3s ease,opacity .2s}
 body.menu-open .hamburger span:nth-child(1){transform:translateY(6.25px) rotate(45deg)}
@@ -58,7 +62,7 @@ body.menu-open .hamburger span:nth-child(2){opacity:0}
 body.menu-open .hamburger span:nth-child(3){transform:translateY(-6.25px) rotate(-45deg)}
 body.menu-open .header{background:var(--bg)}
 
-/* FULLSCREEN MENU (ennismore: left-aligned serif links) */
+/* FULLSCREEN MENU */
 .fs-menu{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s ease}
 body.menu-open .fs-menu{opacity:1;pointer-events:all}
 .fs-menu-col{text-align:left;padding:0 60px}
@@ -69,28 +73,30 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 .fs-sub a{font-family:var(--sans)!important;font-size:13px!important;font-weight:500!important;letter-spacing:.05em!important;text-transform:uppercase!important;color:rgba(49,49,48,.4)!important;padding:3px 0!important}
 .fs-sub a:hover{color:var(--ink)!important;opacity:1!important}
 
-/* 1. HERO (cb-full-bleed) */
-.hero{position:relative;min-height:600px;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+/* 1. HERO — matches ennismore ~65vh */
+.hero{position:relative;height:65vh;min-height:400px;max-height:700px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .hero video,.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-overlay{position:absolute;inset:0;background:rgba(45,45,45,.48);z-index:1}
 .hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:32px var(--pad)}
 
-/* 2. TEXTAREA (cb-textarea) */
-.textarea{display:flex;justify-content:center;padding:80px var(--pad)}
+/* 2. TEXTAREA with border-top divider */
+.textarea{display:flex;justify-content:center;padding:80px var(--pad);border-top:1px solid rgba(49,49,48,.1)}
 .textarea-inner{max-width:960px;text-align:center;width:100%}
 .textarea-inner p{font-family:var(--serif);font-style:italic}
+.textarea.no-border{border-top:none}
 
 /* 3. SECTION HEADER (cb-textarea with heading) */
-.sec-header{display:flex;justify-content:center;padding:80px var(--pad) 24px}
+.sec-header{display:flex;justify-content:center;padding:80px var(--pad) 24px;border-top:1px solid rgba(49,49,48,.1)}
 .sec-header-inner{max-width:var(--max);width:100%;text-align:center}
 .sec-header-inner p{margin-top:8px;color:rgba(49,49,48,.5);font-style:italic}
+.sec-header.no-border{border-top:none}
 
-/* 4. BRANDS CAROUSEL (cb-brands--type-one) */
+/* 4. BRANDS CAROUSEL */
 .brands-carousel{position:relative;padding:0 var(--pad) 60px}
 .brands-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 calc((100vw - var(--max)) / 2 + var(--pad));max-width:100vw}
 .brands-track::-webkit-scrollbar{display:none}
 .brand-card{flex:0 0 330px;scroll-snap-align:start;overflow:hidden}
-.brand-card-img{position:relative;overflow:hidden;aspect-ratio:5/6;background:#000}
+.brand-card-img{position:relative;overflow:hidden;aspect-ratio:5/6;background:#e8e3dd}
 .brand-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease,opacity .3s}
 .brand-card:hover .brand-card-img img{transform:scale(1.05);opacity:.9}
 .brand-card-text{padding:12px 0;text-align:left}
@@ -101,58 +107,63 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 .carousel-btn:hover{border-color:var(--ink)}
 .carousel-btn svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.5}
 
-/* CENTER BORDER (vertical divider between pairs — ennismore signature) */
-.brands-track::before{display:none}
+/* 5. IMAGE-FORWARD SECTION (Paris Society Venues style) */
+.img-forward{position:relative;min-height:500px;height:70vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.img-forward>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.img-forward .if-overlay{position:absolute;inset:0;background:rgba(45,45,45,.35)}
+.img-forward .if-content{position:relative;z-index:2;text-align:center;color:#fff;max-width:760px;padding:0 var(--pad)}
+.img-forward .if-content p{margin-top:12px;opacity:.7}
 
-/* 5. FULL-BLEED (cb-full-bleed: "Our Approach" / "Programming Ecosystem") */
+/* 6. FULL-BLEED (Programming Ecosystem) */
 .full-bleed{position:relative;min-height:500px;height:70vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .full-bleed video,.full-bleed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .full-bleed .fb-overlay{position:absolute;inset:0;background:rgba(45,45,45,.48)}
 .full-bleed .fb-content{position:relative;z-index:2;text-align:center;color:#fff;max-width:760px;padding:0 var(--pad)}
 .full-bleed .fb-content p{margin-top:16px;opacity:.7}
 
-/* 6. CARDS GRID (cb-cards-grid: 3 cols for Studios) */
+/* 7. CARDS (Studios → 50 Eggs Ecosystem) */
 .cards-grid{display:flex;justify-content:center;padding:0 var(--pad) 80px}
 .cards-grid-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%;max-width:var(--max)}
 .card{overflow:hidden}
 .card-img{position:relative;overflow:hidden;aspect-ratio:4/3}
 .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
 .card:hover .card-img img{transform:scale(1.05)}
-.card-text{padding:16px 0;text-align:left}
+.card-text{padding:16px 0;border-bottom:1px solid rgba(49,49,48,.1)}
 .card-text h3{font-family:var(--serif);margin-bottom:2px}
 .card-text h3 em{font-style:italic}
-.card-text p{color:rgba(49,49,48,.6);margin-bottom:12px}
+.card-text p{color:rgba(49,49,48,.6);margin-bottom:16px}
 .c-btn{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;position:relative;padding:15px 26px 13px;display:inline-block;color:inherit}
 .c-btn::before,.c-btn::after{content:"";width:100%;height:100%;position:absolute;top:0;left:0;border:1px solid;pointer-events:none}
 .c-btn::before{opacity:.3}
 .c-btn::after{opacity:0;transition:opacity .15s}
 .c-btn:hover::after{opacity:1}
 
-/* 7. LATEST STORIES (cb-articles-grid: featured left + 2-col right) */
+/* 8. LATEST STORIES — featured left (tall, sticky), stories right */
 .stories{display:flex;justify-content:center;padding:0 var(--pad) 0}
-.stories-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:var(--max)}
-.story-featured{grid-row:span 2}
-.story-featured .story-img{position:relative;height:100%;min-height:400px;overflow:hidden}
+.stories-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:var(--max);align-items:start}
+.story-featured{position:sticky;top:80px;align-self:start}
+.story-featured .story-img{position:relative;height:100%;min-height:500px;overflow:hidden}
 .story-featured .story-img img{width:100%;height:100%;object-fit:cover}
 .story-featured .story-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(49,49,48,.6),transparent 60%);display:flex;align-items:flex-end;padding:32px}
 .story-featured .story-overlay h3{color:#fff;max-width:300px}
+.stories-col{display:flex;flex-direction:column;gap:20px}
 .story-small{overflow:hidden}
 .story-small .story-img{position:relative;overflow:hidden;aspect-ratio:16/10}
 .story-small .story-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
 .story-small:hover .story-img img{transform:scale(1.05)}
-.story-small .story-text{padding:16px 0}
+.story-small .story-text{padding:16px 0;border-bottom:1px solid rgba(49,49,48,.1)}
 .story-small .story-text h4{font-family:var(--serif);margin-bottom:6px}
 .story-small .story-text .date{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:rgba(49,49,48,.4)}
-.view-all{display:flex;justify-content:center;padding:40px 0 60px}
+.view-all{display:flex;justify-content:center;padding:40px 0 60px;border-top:1px solid rgba(49,49,48,.1)}
 
-/* 8. CTA (cb-image-text: dark bg, left-aligned) */
+/* 9. CTA (dark bg, left-aligned — matches ennismore) */
 .cta{background:var(--dark);color:#fff;padding:100px var(--pad);display:flex;justify-content:center}
 .cta-inner{max-width:var(--max);width:100%;text-align:left}
 .cta-inner h2{max-width:600px}
 .cta-inner p{margin-top:20px;opacity:.5;max-width:500px}
 .cta-inner .c-btn{margin-top:32px;color:#fff}
 
-/* FOOTER (ennismore: minimal — links row, socials, logo, copyright) */
+/* FOOTER (ennismore: minimal centered — links, socials, logo, copyright) */
 .footer{padding:60px var(--pad) 24px}
 .footer-inner{max-width:var(--max);margin:0 auto;text-align:center}
 .foot-links{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid rgba(49,49,48,.1)}
@@ -172,7 +183,7 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 .brand-card{flex:0 0 280px}
 .cards-grid-inner{grid-template-columns:1fr}
 .stories-grid{grid-template-columns:1fr}
-.story-featured{grid-row:span 1}
+.story-featured{position:static}
 .story-featured .story-img{min-height:300px}
 .cta-inner{text-align:center}
 .cta-inner h2,.cta-inner p{max-width:100%}
@@ -190,6 +201,12 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 <header class="header" id="header">
 <div class="header-inner">
 <a href="index.html" class="header-logo"><img src="../img/50%20Eggs%20NEW%20LOGO%20blue.webp" alt="50 Eggs Hospitality Group"/></a>
+<nav class="header-nav">
+<a href="concepts.html">Our Brands</a>
+<a href="consulting.html">Develop with us</a>
+<a href="coming-soon.html">Studios</a>
+<a href="coming-soon.html">Careers</a>
+</nav>
 <button class="hamburger" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
 </header>
@@ -198,8 +215,10 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 <div class="fs-menu">
 <div class="fs-menu-col">
 <a href="about.html">Discover 50 Eggs</a>
+<div class="fs-sub">
 <a href="about.html">Our Story</a>
 <a href="about.html">Leadership</a>
+</div>
 <a href="concepts.html">Concepts</a>
 <div class="fs-sub">
 <a href="concepts/wakuda.html">Wakuda</a>
@@ -208,18 +227,19 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 <a href="concepts/bonano-pizza.html">Bonano Pizza</a>
 <a href="concepts/champions.html">Champions</a>
 </div>
-<a href="services.html">Studios</a>
+<a href="consulting.html">Develop with us</a>
+<a href="coming-soon.html">Studios</a>
 <div class="fs-sub">
-<a href="services.html">Corporate Dining</a>
-<a href="services.html">Hospitality Consulting</a>
-<a href="services.html">Sports &amp; Venues</a>
-<a href="services.html">Concept Development</a>
+<a href="coming-soon.html">Corporate Dining</a>
+<a href="coming-soon.html">Hospitality Consulting</a>
+<a href="coming-soon.html">Sports &amp; Venues</a>
 </div>
-<a href="contact.html">Contact</a>
+<a href="coming-soon.html">Careers</a>
+<a href="coming-soon.html">Contact</a>
 </div>
 </div>
 
-<!-- 1. HERO -->
+<!-- 1. HERO (65vh like ennismore) -->
 <section class="hero">
 <video autoplay muted loop playsinline><source src="../preview/assets/hero-wakuda.mp4" type="video/mp4"/></video>
 <div class="hero-overlay"></div>
@@ -228,17 +248,17 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 </div>
 </section>
 
-<!-- 2. INTRO TEXTAREA -->
+<!-- 2. INTRO TEXTAREA (with border-top divider) -->
 <section class="textarea rv">
 <div class="textarea-inner">
 <p class="s-32">50 Eggs is a lifestyle collective of <em>entrepreneurial</em> &amp; <em>founder-built</em> brands shaping how dining, food &amp; culture come together.</p>
 </div>
 </section>
 
-<!-- 3. SECTION HEADER: Our Concepts -->
+<!-- 3. SECTION HEADER: Our Concepts (with border-top divider) -->
 <section class="sec-header rv">
 <div class="sec-header-inner">
-<h2 class="s-64">Our <em>Concepts</em></h2>
+<h2 class="s-120">Our <em>Concepts</em></h2>
 <p class="s-20">Rooted in culture and <em>community.</em></p>
 </div>
 </section>
@@ -248,23 +268,23 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 <div class="brands-track" id="brandsTrack">
 <a href="concepts/wakuda.html" class="brand-card rv">
 <div class="brand-card-img"><img src="../img/WAKUDA/WAKUDA%20Images%20for%20Concept%20Page%20Carousel/image%201.webp" alt="Wakuda" loading="lazy"/></div>
-<div class="brand-card-text"><p class="s-14">Pan-Asian &amp; Vibrant<br><em>Miami, FL</em></p></div>
+<div class="brand-card-text"><p class="s-14">Wakuda<br><em>Pan-Asian &amp; Vibrant · Miami, FL</em></p></div>
 </a>
 <a href="concepts/chica.html" class="brand-card rv">
 <div class="brand-card-img"><img src="../img/CHICA/CHICA%20Images%20for%20Concept%20Page%20Carousel/image%201.webp" alt="Chica" loading="lazy"/></div>
-<div class="brand-card-text"><p class="s-14">Bold &amp; Latin-Inspired<br><em>Las Vegas, NV</em></p></div>
+<div class="brand-card-text"><p class="s-14">Chica<br><em>Bold &amp; Latin-Inspired · Las Vegas, NV</em></p></div>
 </a>
 <a href="concepts/spring-chicken.html" class="brand-card rv">
 <div class="brand-card-img"><img src="../img/sPRING%20Chicken/DSC02521.webp" alt="Spring Chicken" loading="lazy"/></div>
-<div class="brand-card-text"><p class="s-14">Fresh &amp; Wholesome<br><em>South Florida</em></p></div>
+<div class="brand-card-text"><p class="s-14">Spring Chicken<br><em>Fresh &amp; Wholesome · South Florida</em></p></div>
 </a>
 <a href="concepts/bonano-pizza.html" class="brand-card rv">
 <div class="brand-card-img"><img src="../img/Homepage/multi-concept%20hospitality%20group%20section/image%201.webp" alt="Bonano Pizza" loading="lazy"/></div>
-<div class="brand-card-text"><p class="s-14">Artisanal &amp; Rustic<br><em>Miami, FL</em></p></div>
+<div class="brand-card-text"><p class="s-14">Bonano Pizza<br><em>Artisanal &amp; Rustic · Miami, FL</em></p></div>
 </a>
 <a href="concepts/champions.html" class="brand-card rv">
 <div class="brand-card-img"><img src="../img/Homepage/multi-concept%20hospitality%20group%20section/image%203.webp" alt="Champions" loading="lazy"/></div>
-<div class="brand-card-text"><p class="s-14">Sports &amp; Social<br><em>Miami, FL</em></p></div>
+<div class="brand-card-text"><p class="s-14">Champions<br><em>Sports &amp; Social · Miami, FL</em></p></div>
 </a>
 </div>
 <div class="carousel-nav">
@@ -273,62 +293,79 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 </div>
 </div>
 
-<!-- 5. FULL-BLEED: Our Approach -->
+<!-- 5. IMAGE-FORWARD: "Our Concepts" (Paris Society Venues style) -->
+<section class="img-forward">
+<img src="../img/Homepage/Hero%20Carousel/image%204.webp" alt="50 Eggs Concepts" loading="lazy"/>
+<div class="if-overlay"></div>
+<div class="if-content rv">
+<h2 class="s-120">50 Eggs <em>Concepts</em></h2>
+<p class="s-20">Pioneering the art of <em>culinary destinations.</em></p>
+</div>
+</section>
+
+<!-- 6. TEXTAREA (with border-top divider) -->
+<section class="textarea rv">
+<div class="textarea-inner">
+<p class="s-32">Our concepts come to life through a holistic programming ecosystem. Every space is an opportunity for <em>experience, community</em> and <em>culture.</em></p>
+</div>
+</section>
+
+<!-- 7. FULL-BLEED: Programming Ecosystem -->
 <section class="full-bleed">
 <video autoplay muted loop playsinline><source src="../preview/assets/hero-wakuda.mp4" type="video/mp4"/></video>
 <div class="fb-overlay"></div>
 <div class="fb-content rv">
 <h2 class="s-64">Programming <em>Ecosystem</em></h2>
-<p class="s-20">Our concepts come to life through a holistic programming ecosystem. Every space is an opportunity for experience, community and culture.</p>
+<p class="s-20">Our concepts come to life through a holistic programming ecosystem — every space is an opportunity for experience, community and culture.</p>
 </div>
 </section>
 
-<!-- 6. SECTION HEADER: In-House Studios -->
+<!-- 8. SECTION HEADER: 50 Eggs Ecosystem (was "In-House Studios") -->
 <section class="sec-header rv">
 <div class="sec-header-inner">
-<h2 class="s-64">In-House <em>Studios</em></h2>
+<h2 class="s-64">50 Eggs <em>Ecosystem</em></h2>
 <p class="s-20">Our dedicated in-house specialised studios driving creativity and innovation, obsessing over every guest touch point.</p>
 </div>
 </section>
 
-<!-- 7. CARDS GRID: Studios -->
+<!-- 9. CARDS GRID: 50 Eggs Ecosystem -->
 <div class="cards-grid">
 <div class="cards-grid-inner">
 <div class="card rv">
 <div class="card-img"><img src="../preview/assets/service-1.webp" alt="Corporate Dining" loading="lazy"/></div>
 <div class="card-text">
-<h3 class="s-20">Corporate Dining –<br><em>Elevated Experiences</em></h3>
+<h3 class="s-24">Corporate Dining –<br><em>Elevated Experiences</em></h3>
 <p class="s-14">Elevated workplace dining experiences that nourish teams and foster connection.</p>
-<a href="services.html" class="c-btn">Discover More</a>
+<a href="coming-soon.html" class="c-btn">Discover More</a>
 </div>
 </div>
 <div class="card rv">
 <div class="card-img"><img src="../preview/assets/service-2.webp" alt="Hospitality Consulting" loading="lazy"/></div>
 <div class="card-text">
-<h3 class="s-20">Hospitality Consulting –<br><em>Strategic Vision</em></h3>
+<h3 class="s-24">Hospitality Consulting –<br><em>Strategic Vision</em></h3>
 <p class="s-14">Strategic guidance for hospitality ventures, from concept creation to operational excellence.</p>
-<a href="services.html" class="c-btn">Discover More</a>
+<a href="consulting.html" class="c-btn">Discover More</a>
 </div>
 </div>
 <div class="card rv">
 <div class="card-img"><img src="../preview/assets/service-3.webp" alt="Sports &amp; Venues" loading="lazy"/></div>
 <div class="card-text">
-<h3 class="s-20">Sports &amp; Venues –<br><em>Premium Destinations</em></h3>
+<h3 class="s-24">Sports &amp; Venues –<br><em>Premium Destinations</em></h3>
 <p class="s-14">Premium sports and entertainment dining destinations that elevate the fan experience.</p>
-<a href="services.html" class="c-btn">Discover More</a>
+<a href="coming-soon.html" class="c-btn">Discover More</a>
 </div>
 </div>
 </div>
 </div>
 
-<!-- 8. SECTION HEADER: Latest Stories -->
+<!-- 10. SECTION HEADER: Latest Stories (with border-top divider) -->
 <section class="sec-header rv">
 <div class="sec-header-inner">
 <h2 class="s-64">Latest <em>Stories</em></h2>
 </div>
 </section>
 
-<!-- 9. STORIES GRID: Featured left + 2-col right -->
+<!-- 11. STORIES GRID: Featured left (sticky) + stories column right -->
 <div class="stories">
 <div class="stories-grid">
 <a href="#" class="story-featured rv">
@@ -337,6 +374,7 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 <div class="story-overlay"><h3 class="s-24">Discover our latest openings and happenings</h3></div>
 </div>
 </a>
+<div class="stories-col">
 <a href="#" class="story-small rv">
 <div class="story-img"><img src="../img/Homepage/Hero%20Carousel/image%202.webp" alt="Story" loading="lazy"/></div>
 <div class="story-text">
@@ -351,27 +389,35 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 <span class="date">1st November 2024</span>
 </div>
 </a>
+<a href="#" class="story-small rv">
+<div class="story-img"><img src="../img/Homepage/Hero%20Carousel/image%205.webp" alt="Story" loading="lazy"/></div>
+<div class="story-text">
+<h4 class="s-20">50 Eggs Expands Corporate Dining Portfolio Across South Florida</h4>
+<span class="date">15th October 2024</span>
+</div>
+</a>
+</div>
 </div>
 </div>
 <div class="view-all"><a href="#" class="c-btn">View All Stories</a></div>
 
-<!-- 10. CTA -->
+<!-- 12. CTA (dark bg, left-aligned) -->
 <section class="cta">
 <div class="cta-inner">
 <h2 class="s-64">Develop <em>with</em> us</h2>
 <p class="s-20">We're always on the lookout for exciting new projects. If you are interested in collaborating with us, and want to hear more about our brands, requirements and operating structures, we'd love to hear from you.</p>
-<a href="contact.html" class="c-btn">Discover More</a>
+<a href="consulting.html" class="c-btn">Discover More</a>
 </div>
 </section>
 
-<!-- FOOTER (ennismore-style: minimal centered links) -->
+<!-- FOOTER -->
 <footer class="footer">
 <div class="footer-inner">
 <div class="foot-links">
-<a href="contact.html">Contact</a>
+<a href="coming-soon.html">Contact</a>
 <a href="about.html">About</a>
 <a href="concepts.html">Concepts</a>
-<a href="services.html">Studios</a>
+<a href="coming-soon.html">Studios</a>
 </div>
 <div class="foot-social">
 <a href="https://www.instagram.com/50eggsinc/" target="_blank" rel="noopener">Instagram</a>
@@ -386,16 +432,13 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#')e.preventDefault()});
 document.getElementById('menuBtn').addEventListener('click',function(){document.body.classList.toggle('menu-open')});
 
-// Header hide on scroll
 var last=0,header=document.getElementById('header');
 window.addEventListener('scroll',function(){var y=window.scrollY;header.classList.toggle('scrolled',y>50);header.classList.toggle('hide',y>last&&y>200);last=y});
 
-// Carousel controls
 var track=document.getElementById('brandsTrack');
 document.getElementById('prevBtn').addEventListener('click',function(){track.scrollBy({left:-350,behavior:'smooth'})});
 document.getElementById('nextBtn').addEventListener('click',function(){track.scrollBy({left:350,behavior:'smooth'})});
 
-// Scroll reveal
 var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(function(el){obs.observe(el)});
 </script>
