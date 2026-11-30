@@ -1,186 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>About | 50 Eggs Hospitality Group</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
-    <style>
-        :root{--bg:#f6f2ea;--ink:#1a1a1a;--muted:rgba(26,26,26,.55);--line:rgba(26,26,26,.14);--card:#ebe6dd;--dark:#262626;--accent:#c4a35a;--pad:60px;--font:"Hanken Grotesk",sans-serif;--head:"Oswald",sans-serif;--ease:cubic-bezier(.4,0,.2,1)}
-        *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0;padding:0}
-        body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-        img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}p,h1,h2,h3,h4,ul{margin:0;padding:0}ul{list-style:none}
-        button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}::selection{background:var(--ink);color:#fff}
-        .wrap{max-width:1440px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-        .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
-        .nav{position:fixed;top:0;left:0;right:0;z-index:50;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:var(--bg);border-bottom:1px solid var(--line);transition:transform .45s var(--ease)}
-        .nav.hide{transform:translateY(-101%)}
-        .nav-logo img{height:30px;width:auto}
-        .nav-links{display:flex;align-items:center;gap:28px;font-size:13px;letter-spacing:.3px}
-        .has-dd{position:relative;padding:20px 0}
-        .dd{position:absolute;top:100%;left:-16px;min-width:220px;background:var(--bg);border:1px solid var(--line);padding:10px 16px;display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
-        .has-dd:hover .dd,.has-dd:focus-within .dd{opacity:1;visibility:visible;transform:none}
-        .dd a{padding:7px 0;white-space:nowrap;font-size:13px}
-        .nav-links a{position:relative}.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
-        .burger{display:none;width:28px;height:16px;position:relative;z-index:60}
-        .burger i{position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:transform .3s var(--ease),top .3s var(--ease)}
-        .burger i:nth-child(1){top:3px}.burger i:nth-child(2){top:11px}
-        .nav.open .burger i:nth-child(1){top:7px;transform:rotate(45deg)}.nav.open .burger i:nth-child(2){top:7px;transform:rotate(-45deg)}
-        .mob-panel{position:fixed;top:62px;left:0;right:0;bottom:0;z-index:45;background:var(--bg);padding:40px var(--pad);overflow:auto;transform:translateY(-110%);transition:transform .5s var(--ease)}
-        .nav.open+.mob-panel,.nav.open~.mob-panel{transform:none}
-        .mob-panel a{display:block;font-family:var(--head);font-size:36px;text-transform:uppercase;padding:10px 0}
-        .mob-panel .sub{font-family:var(--font);font-size:16px;padding-left:16px;margin-bottom:12px}.mob-panel .sub a{font-size:16px;padding:6px 0}
-        .sec-label{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>About | 50 Eggs Hospitality Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0f0f0f;--surface:#1a1a1a;--card:#222;--ink:#f0ede8;--accent:#e8572a;--muted:rgba(240,237,232,.5);--head:"Archivo Black",sans-serif;--body:"DM Sans",sans-serif;--ease:cubic-bezier(.25,.46,.45,.94)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent);color:#fff}
+.wrap{max-width:1400px;margin:0 auto;padding:0 40px}
 
-        .page-hero{padding:140px var(--pad) 60px;text-align:center}
-        .page-hero h1{font-family:var(--head);font-size:64px;text-transform:uppercase;font-weight:500;letter-spacing:.02em}
-        .page-hero p{font-size:18px;color:var(--muted);max-width:600px;margin:16px auto 0}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;background:rgba(15,15,15,.95);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(240,237,232,.06)}
+.nav-logo img{height:32px;filter:brightness(0) invert(1)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;opacity:.7;transition:opacity .3s,color .3s}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--accent)}
+.nav-cta{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:10px 24px;border:1px solid var(--accent);color:var(--accent);transition:background .3s,color .3s}
+.nav-cta:hover{background:var(--accent);color:#fff}
+.nav-mobile{display:none;width:28px;height:20px;position:relative;z-index:50}
+.nav-mobile span{display:block;width:100%;height:2px;background:var(--ink);position:absolute;left:0;transition:transform .3s,top .3s,opacity .2s}
+.nav-mobile span:nth-child(1){top:0}.nav-mobile span:nth-child(2){top:9px}.nav-mobile span:nth-child(3){top:18px}
+body.menu-open .nav-mobile span:nth-child(1){top:9px;transform:rotate(45deg)}body.menu-open .nav-mobile span:nth-child(2){opacity:0}body.menu-open .nav-mobile span:nth-child(3){top:9px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transform:translateY(-100%);transition:transform .5s var(--ease)}
+body.menu-open .mobile-menu{transform:none}
+.mobile-menu a{font-family:var(--head);font-size:36px;text-transform:uppercase}
 
-        .about-mission{padding:0 0 80px}.about-mission .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-        .about-mission img{width:100%;aspect-ratio:4/3;object-fit:cover}
-        .about-mission h2{font-family:var(--head);font-size:36px;text-transform:uppercase;font-weight:500;margin-bottom:16px}
-        .about-mission p{font-size:17px;line-height:1.6;color:var(--muted);margin-bottom:12px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
+.rv-left{opacity:0;transform:translateX(-40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv-left.in{opacity:1;transform:none}
+.rv-right{opacity:0;transform:translateX(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv-right.in{opacity:1;transform:none}
+.stagger .rv:nth-child(2){transition-delay:.1s}.stagger .rv:nth-child(3){transition-delay:.2s}.stagger .rv:nth-child(4){transition-delay:.3s}
 
-        .model-sec{padding:80px 0;background:var(--card)}
-        .model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
-        .model-card{background:var(--bg);padding:36px 28px}
-        .model-card h3{font-family:var(--head);font-size:24px;text-transform:uppercase;font-weight:500;margin-bottom:12px}
-        .model-card p{font-size:15px;line-height:1.55;color:var(--muted)}
-        .model-card .num{font-family:var(--head);font-size:48px;color:var(--accent);line-height:1;margin-bottom:16px}
+/* PAGE HERO */
+.page-hero{padding:140px 40px 80px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1400px;margin:0 auto}
+.page-hero h1{font-family:var(--head);font-size:clamp(40px,6vw,80px);text-transform:uppercase;line-height:.95}
+.page-hero h1 .accent{color:var(--accent)}
+.page-hero p{color:var(--muted);font-size:17px;margin-top:16px;max-width:440px;line-height:1.65}
+.page-hero img{width:100%;aspect-ratio:3/4;object-fit:cover}
 
-        .founder{padding:80px 0}.founder .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
-        .founder img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--card)}
-        .founder h2{font-family:var(--head);font-size:36px;text-transform:uppercase;font-weight:500;margin-bottom:4px}
-        .founder .role{font-size:14px;color:var(--accent);letter-spacing:.3px;margin-bottom:20px}
-        .founder p{font-size:17px;line-height:1.6;color:var(--muted);margin-bottom:12px}
+/* STORY */
+.story{padding:100px 0;border-top:1px solid rgba(240,237,232,.06)}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.story-img{position:relative;overflow:hidden}
+.story-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.story-text .label{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.story-text h2{font-family:var(--head);font-size:clamp(28px,3.5vw,44px);text-transform:uppercase;margin-bottom:20px}
+.story-text p{color:var(--muted);font-size:16px;line-height:1.7;margin-bottom:14px;max-width:500px}
 
-        .values{padding:80px 0}.values-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}
-        .val{padding:32px;border:1px solid var(--line)}
-        .val h3{font-family:var(--head);font-size:20px;text-transform:uppercase;font-weight:500;margin-bottom:8px}
-        .val p{font-size:15px;line-height:1.55;color:var(--muted)}
+/* MODEL */
+.model{padding:100px 0;background:var(--surface)}
+.model .label{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.model h2{font-family:var(--head);font-size:clamp(28px,3.5vw,44px);text-transform:uppercase;margin-bottom:48px}
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.model-card{background:var(--card);padding:40px 32px}
+.model-num{font-family:var(--head);font-size:48px;color:var(--accent);margin-bottom:16px}
+.model-card h3{font-family:var(--head);font-size:18px;text-transform:uppercase;margin-bottom:12px}
+.model-card p{color:var(--muted);font-size:14px;line-height:1.65}
 
-        .footer{background:var(--dark);color:#fff;padding:60px 0 32px}
-        .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}
-        .foot-logo img{height:36px;width:auto;filter:brightness(0) invert(1);margin-bottom:16px}
-        .foot-tag{font-size:14px;line-height:1.5;color:rgba(255,255,255,.6);max-width:300px}
-        .foot-col h4{font-size:12px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px;color:rgba(255,255,255,.4)}
-        .foot-col a{display:block;font-size:14px;padding:4px 0;color:rgba(255,255,255,.7);transition:color .2s}.foot-col a:hover{color:#fff}
-        .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:12px;color:rgba(255,255,255,.35)}
+/* FOUNDER */
+.founder{padding:100px 0;border-top:1px solid rgba(240,237,232,.06)}
+.founder .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
+.founder img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.founder .label{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.founder h2{font-family:var(--head);font-size:clamp(28px,3.5vw,44px);text-transform:uppercase;margin-bottom:16px}
+.founder p{color:var(--muted);font-size:16px;line-height:1.7;margin-bottom:14px;max-width:520px}
 
-        @media(max-width:1024px){:root{--pad:32px}.about-mission .wrap,.founder .wrap{grid-template-columns:1fr}.model-grid{grid-template-columns:1fr 1fr}}
-        @media(max-width:768px){:root{--pad:20px}.nav-links{display:none}.burger{display:block}.page-hero h1{font-size:40px}.model-grid,.values-grid{grid-template-columns:1fr}.foot-top{grid-template-columns:1fr}}
-    </style>
+/* VALUES */
+.values{padding:100px 0;background:var(--surface)}
+.values .label{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.values h2{font-family:var(--head);font-size:clamp(28px,3.5vw,44px);text-transform:uppercase;margin-bottom:48px}
+.val-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.val-card{border-left:3px solid var(--accent);padding:24px}
+.val-card h3{font-family:var(--head);font-size:16px;text-transform:uppercase;margin-bottom:10px}
+.val-card p{color:var(--muted);font-size:14px;line-height:1.6}
+
+.footer{background:var(--bg);padding:60px 0 28px;border-top:1px solid rgba(240,237,232,.06)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(240,237,232,.06)}
+.foot-logo img{height:32px;filter:brightness(0) invert(1);margin-bottom:14px}
+.foot-tag{font-size:14px;color:var(--muted);max-width:280px;line-height:1.6}
+.foot-col h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.foot-col a{display:block;font-size:14px;padding:3px 0;color:var(--muted);transition:color .2s}
+.foot-col a:hover{color:var(--ink)}
+.foot-bottom{display:flex;justify-content:space-between;padding-top:20px;font-size:12px;color:rgba(240,237,232,.25)}
+
+@media(max-width:1024px){
+.nav-links{display:none}.nav-mobile{display:block}
+.page-hero{grid-template-columns:1fr;padding:120px 40px 60px}
+.story .wrap,.founder .wrap{grid-template-columns:1fr}
+.model-grid{grid-template-columns:1fr 1fr}
+.val-grid{grid-template-columns:1fr 1fr}
+.foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+.wrap{padding:0 20px}
+.page-hero{padding:100px 20px 40px}
+.model-grid,.val-grid{grid-template-columns:1fr}
+.foot-grid{grid-template-columns:1fr}
+.nav{padding:0 20px}
+}
+</style>
 </head>
 <body>
 
-<nav class="nav" id="nav">
-    <a href="index.html" class="nav-logo"><img src="../img/50%20Eggs%20NEW%20LOGO%20blue.webp" alt="50 Eggs Hospitality Group" /></a>
-    <div class="nav-links">
-        <div class="has-dd"><a href="concepts.html">Our Concepts</a><div class="dd"><a href="concepts.html">All Concepts</a><a href="concepts.html#wakuda">Wakuda</a><a href="concepts.html#chica">Chica</a><a href="concepts.html#spring-chicken">Spring Chicken</a><a href="concepts.html#bonano-pizza">Bonano Pizza</a><a href="champions.html">Champions Sport Kitchen</a></div></div>
-        <div class="has-dd"><a href="services.html">Services</a><div class="dd"><a href="services.html#corporate">Corporate Dining</a><a href="services.html#consulting">Hospitality Consulting</a><a href="services.html#sports">Sports &amp; Venues</a></div></div>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-    </div>
-    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+<nav class="nav">
+<a href="index.html" class="nav-logo"><img src="../img/50%20Eggs%20NEW%20LOGO%20blue.webp" alt="50 Eggs"/></a>
+<div class="nav-links">
+<a href="about.html" class="active">About</a>
+<a href="concepts.html">Concepts</a>
+<a href="services.html">Services</a>
+<a href="concepts/champions.html">Champions</a>
+<a href="contact.html">Contact</a>
+</div>
+<a href="contact.html" class="nav-cta">Let&rsquo;s Talk</a>
+<button class="nav-mobile" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
-<div class="mob-panel" id="mobPanel">
-    <a href="index.html">Home</a><a href="concepts.html">Our Concepts</a><div class="sub"><a href="concepts.html#wakuda">Wakuda</a><a href="concepts.html#chica">Chica</a><a href="concepts.html#spring-chicken">Spring Chicken</a><a href="champions.html">Champions Sport Kitchen</a></div>
-    <a href="services.html">Services</a><div class="sub"><a href="services.html#corporate">Corporate Dining</a><a href="services.html#consulting">Hospitality Consulting</a><a href="services.html#sports">Sports &amp; Venues</a></div>
-    <a href="about.html">About</a><a href="contact.html">Contact</a>
+<div class="mobile-menu">
+<a href="about.html">About</a>
+<a href="concepts.html">Concepts</a>
+<a href="services.html">Services</a>
+<a href="concepts/champions.html">Champions</a>
+<a href="contact.html">Contact</a>
 </div>
 
 <section class="page-hero">
-    <p class="sec-label">Who We Are</p>
-    <h1>Pioneers in Hospitality</h1>
-    <p>For over two decades, 50 Eggs has been building restaurant brands from scratch &mdash; concept to culture, kitchen to community.</p>
+<div class="rv">
+<h1>Pioneers<br/>Since<br/><span class="accent">2001</span></h1>
+<p>Over two decades building restaurant brands that define neighborhoods, create culture, and stand the test of time.</p>
+</div>
+<div class="rv-right"><img src="../img/Homepage/who%20we%20are%20section/image%201.webp" alt="50 Eggs hospitality" loading="lazy"/></div>
 </section>
 
-<section class="about-mission rv">
-    <div class="wrap">
-        <img src="../img/Homepage/who%20we%20are%20section/image%201.webp" alt="50 Eggs hospitality" loading="lazy" />
-        <div>
-            <p class="sec-label">Our Story</p>
-            <h2>From One Idea to a Hospitality Company</h2>
-            <p>50 Eggs Hospitality Group was born in Miami in 2001, when founder John Kunkel opened Lime Fresh Mexican Grill with a simple belief: a restaurant should be more than a place to eat. It should be a brand.</p>
-            <p>That idea grew into Yardbird Table &amp; Bar, a James Beard semifinalist that became one of the most talked-about openings in Miami Beach. Then Swine, Khong River House, Chica and Wakuda &mdash; each one a new concept, built from zero, designed to become a destination.</p>
-            <p>Today, 50 Eggs is a full-service hospitality development and management company. We create original restaurant brands, operate them at the highest level, and consult for owners, developers and venues who want food &amp; beverage that actually works.</p>
-        </div>
-    </div>
+<section class="story rv">
+<div class="wrap">
+<div class="story-img rv-left"><img src="../img/Homepage/who%20we%20are%20section/image%202%20.webp" alt="50 Eggs story" loading="lazy"/></div>
+<div class="story-text rv-right">
+<p class="label">Our Story</p>
+<h2>From One Concept<br/>To A Portfolio</h2>
+<p>50 Eggs Hospitality Group was founded in 2001 by John Kunkel with a singular vision: build restaurant brands that belong to their cities. What started as a single concept in Miami Beach grew into one of the most respected independent hospitality groups in the country.</p>
+<p>Kunkel built Yardbird Southern Table &amp; Bar into a James Beard-nominated institution before selling it to SBE Entertainment. Rather than slowing down, he doubled down &mdash; launching Chica with Chef Lorena Garcia, the acclaimed Wakuda with Chef Nando Chang, and expanding into fast-casual with Spring Chicken and Bonano Pizza.</p>
+<p>Today, 50 Eggs operates six active concepts across five cities, with a growing consulting and development practice that brings its expertise to partners nationwide.</p>
+</div>
+</div>
 </section>
 
-<section class="model-sec rv">
-    <div class="wrap">
-        <p class="sec-label">How We Work</p>
-        <h2 style="font-family:var(--head);font-size:36px;text-transform:uppercase;font-weight:500">Concept &middot; Build &middot; Operate</h2>
-        <div class="model-grid">
-            <div class="model-card">
-                <div class="num">01</div>
-                <h3>Concept</h3>
-                <p>We develop original restaurant brands from scratch &mdash; name, identity, menu, interior, culture. Every concept starts with a point of view and a city that needs it.</p>
-            </div>
-            <div class="model-card">
-                <div class="num">02</div>
-                <h3>Build</h3>
-                <p>We handle design, construction, hiring, training and launch. Our team has opened restaurants in Miami, Las Vegas, Singapore and Dallas &mdash; we know what it takes to get from lease to opening night.</p>
-            </div>
-            <div class="model-card">
-                <div class="num">03</div>
-                <h3>Operate</h3>
-                <p>We run what we build. Day-to-day operations, culinary standards, guest experience, brand consistency &mdash; we stay involved because reputation is built on every single service.</p>
-            </div>
-        </div>
-    </div>
+<section class="model rv">
+<div class="wrap">
+<p class="label">How We Work</p>
+<h2>Concept &middot; Build &middot; Operate</h2>
+<div class="model-grid stagger">
+<div class="model-card rv">
+<div class="model-num">01</div>
+<h3>Concept</h3>
+<p>Every brand starts with a city and a question: what does this neighborhood need that it doesn&rsquo;t have? We develop original concepts rooted in culture, cuisine, and community.</p>
+</div>
+<div class="model-card rv">
+<div class="model-num">02</div>
+<h3>Build</h3>
+<p>From site selection and design to menu development and team building, we handle every detail of bringing a restaurant from idea to opening night.</p>
+</div>
+<div class="model-card rv">
+<div class="model-num">03</div>
+<h3>Operate</h3>
+<p>We don&rsquo;t hand off and walk away. 50 Eggs operates every concept with the same intensity on day 1,000 as on day one. Long-term thinking, daily execution.</p>
+</div>
+</div>
+</div>
 </section>
 
 <section class="founder rv">
-    <div class="wrap">
-        <img src="../img/Homepage/who%20we%20are%20section/Image%203.webp" alt="John Kunkel" loading="lazy" />
-        <div>
-            <p class="sec-label">Leadership</p>
-            <h2>John Kunkel</h2>
-            <p class="role">Founder &amp; CEO</p>
-            <p>John Kunkel founded 50 Eggs Hospitality Group in 2001 with the opening of Lime Fresh Mexican Grill, which grew into a regional brand before being acquired by Ruby Tuesday.</p>
-            <p>He went on to create Yardbird Table &amp; Bar, named a James Beard Foundation Best New Restaurant semifinalist and one of Bon App&eacute;tit&rsquo;s 50 Best New Restaurants. That success led to Swine Southern Table &amp; Bar, Khong River House, Chica and Wakuda &mdash; each concept reflecting his belief that great restaurants are built on original ideas, not formulas.</p>
-            <p>John&rsquo;s approach is hands-on. He develops every concept from the ground up, stays close to operations, and treats each brand as a long-term investment in a city&rsquo;s dining culture.</p>
-        </div>
-    </div>
+<div class="wrap">
+<img src="../img/Homepage/who%20we%20are%20section/Image%203.webp" alt="John Kunkel" loading="lazy"/>
+<div>
+<p class="label">Founder &amp; CEO</p>
+<h2>John Kunkel</h2>
+<p>John Kunkel has spent over two decades building some of the most recognized restaurant brands in America. A three-time James Beard Award nominee, Kunkel&rsquo;s approach combines an operator&rsquo;s discipline with a creator&rsquo;s instinct.</p>
+<p>Under his leadership, 50 Eggs has launched and operated concepts across Miami, Las Vegas, Aspen, and beyond &mdash; from the fine dining heights of Wakuda to the comfort-food soul of Spring Chicken.</p>
+<p>Kunkel&rsquo;s philosophy is simple: build brands that people love, in cities that need them, and run them like you&rsquo;ll own them forever.</p>
+</div>
+</div>
 </section>
 
 <section class="values rv">
-    <div class="wrap">
-        <p class="sec-label">What We Stand For</p>
-        <h2 style="font-family:var(--head);font-size:36px;text-transform:uppercase;font-weight:500;margin-bottom:0">Our Values</h2>
-        <div class="values-grid">
-            <div class="val"><h3>Original Concepts</h3><p>We don&rsquo;t copy. Every restaurant starts with a unique point of view &mdash; a cuisine, a culture, a gap in the market that only an original brand can fill.</p></div>
-            <div class="val"><h3>City First</h3><p>A concept should belong to the city it opens in. We study the market, the neighborhood and the culture before we design the menu.</p></div>
-            <div class="val"><h3>Craft Over Scale</h3><p>We grow thoughtfully. Every location has to earn the brand &mdash; we&rsquo;d rather have five concepts that matter than fifty that don&rsquo;t.</p></div>
-            <div class="val"><h3>Long-Term Thinking</h3><p>We build to stay. Our restaurants aren&rsquo;t trends &mdash; they&rsquo;re brands designed to outlast hype and become part of a city&rsquo;s identity.</p></div>
-        </div>
-    </div>
+<div class="wrap">
+<p class="label">What We Believe</p>
+<h2>Our Values</h2>
+<div class="val-grid stagger">
+<div class="val-card rv"><h3>Original Concepts</h3><p>Every brand we build is original. No franchises, no copies, no shortcuts. Each concept is designed from scratch for its city and its audience.</p></div>
+<div class="val-card rv"><h3>City First</h3><p>We don&rsquo;t drop a formula into a zip code. We study the neighborhood, the culture, and the community &mdash; then build something that belongs.</p></div>
+<div class="val-card rv"><h3>Craft Over Scale</h3><p>We&rsquo;d rather have six exceptional brands than sixty average ones. Quality, detail, and guest experience come before expansion.</p></div>
+<div class="val-card rv"><h3>Long-Term Thinking</h3><p>We build to last. Every decision &mdash; from lease terms to kitchen equipment to team culture &mdash; is made with the next decade in mind.</p></div>
+</div>
+</div>
 </section>
 
 <footer class="footer">
-    <div class="wrap">
-        <div class="foot-top">
-            <div><div class="foot-logo"><img src="../img/50%20Eggs%20NEW%20LOGO%20blue.webp" alt="50 Eggs" /></div><p class="foot-tag">Rooted in Miami since 2001. We develop, operate and consult on restaurant concepts that become destinations.</p></div>
-            <div class="foot-col"><h4>Concepts</h4><a href="concepts.html#wakuda">Wakuda</a><a href="concepts.html#chica">Chica</a><a href="concepts.html#spring-chicken">Spring Chicken</a><a href="concepts.html#bonano-pizza">Bonano Pizza</a><a href="champions.html">Champions Sport Kitchen</a></div>
-            <div class="foot-col"><h4>Services</h4><a href="services.html#corporate">Corporate Dining</a><a href="services.html#consulting">Hospitality Consulting</a><a href="services.html#sports">Sports &amp; Venues</a></div>
-            <div class="foot-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#">Careers</a></div>
-        </div>
-        <div class="foot-bottom"><span>&copy; 2024 50 Eggs Hospitality Group</span></div>
-    </div>
+<div class="wrap">
+<div class="foot-grid">
+<div><div class="foot-logo"><img src="../img/50%20Eggs%20NEW%20LOGO%20blue.webp" alt="50 Eggs"/></div><p class="foot-tag">Multi-concept hospitality group headquartered in Miami. Building restaurant brands since 2001.</p></div>
+<div class="foot-col"><h4>Concepts</h4><a href="concepts/wakuda.html">Wakuda</a><a href="concepts/chica.html">Chica</a><a href="concepts/spring-chicken.html">Spring Chicken</a><a href="concepts/bonano-pizza.html">Bonano Pizza</a><a href="concepts/champions.html">Champions</a></div>
+<div class="foot-col"><h4>Services</h4><a href="services.html">Corporate Dining</a><a href="services.html">Hospitality Consulting</a><a href="services.html">Sports &amp; Venues</a></div>
+<div class="foot-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.instagram.com/50eggsinc/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/50-eggs-hospitality-group" target="_blank" rel="noopener">LinkedIn</a></div>
+</div>
+<div class="foot-bottom"><span>&copy; 2024 50 Eggs Hospitality Group</span><span>Miami, FL</span></div>
+</div>
 </footer>
 
 <script>
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a&&a.getAttribute('href')==='#')e.preventDefault()});
-var nav=document.getElementById('nav'),burger=document.getElementById('burger');
-burger.addEventListener('click',function(){nav.classList.toggle('open')});
-var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.15});
-document.querySelectorAll('.rv').forEach(function(el){obs.observe(el)});
-var prevScroll=0;window.addEventListener('scroll',function(){var y=window.scrollY;if(y<80){nav.classList.remove('hide');return}if(y>prevScroll)nav.classList.add('hide');else nav.classList.remove('hide');prevScroll=y});
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#')e.preventDefault()});
+document.getElementById('menuBtn').addEventListener('click',function(){document.body.classList.toggle('menu-open')});
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in')}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rv-left,.rv-right').forEach(function(el){obs.observe(el)});
 </script>
 </body>
 </html>
