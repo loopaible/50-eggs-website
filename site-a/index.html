@@ -11,7 +11,7 @@
 @font-face{font-family:"Spezia Sans";src:url("fonts/SpeziaWeb-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Spezia Sans";src:url("fonts/SpeziaWeb-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 
-:root{--bg:#f7f2ed;--ink:#313130;--white:#f7f2ed;--serif:"Spezia Serif",Helvetica,Arial,sans-serif;--sans:"Spezia Sans",Helvetica,Arial,sans-serif;--max:1440px;--pad:24px;--dark:#2d3130}
+:root{--bg:#f7f2ed;--ink:#3c6a9e;--white:#f7f2ed;--serif:"Spezia Serif",Helvetica,Arial,sans-serif;--sans:"Spezia Sans",Helvetica,Arial,sans-serif;--max:1440px;--pad:24px;--dark:#2d3130}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -62,16 +62,25 @@ body.menu-open .hamburger span:nth-child(2){opacity:0}
 body.menu-open .hamburger span:nth-child(3){transform:translateY(-6.25px) rotate(-45deg)}
 body.menu-open .header{background:var(--bg)}
 
-/* FULLSCREEN MENU */
-.fs-menu{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s ease}
+/* FULLSCREEN MENU (ennismore-style centered popup) */
+.fs-menu{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s ease}
 body.menu-open .fs-menu{opacity:1;pointer-events:all}
-.fs-menu-col{text-align:left;padding:0 60px}
-.fs-menu-col a{display:block;font-family:var(--serif);font-size:40px;font-weight:400;letter-spacing:-.03em;padding:4px 0;opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease,color .2s}
-body.menu-open .fs-menu-col a{opacity:1;transform:none}
-.fs-menu-col a:hover{opacity:.5}
-.fs-sub{margin-top:-2px;margin-bottom:8px;padding-left:2px}
-.fs-sub a{font-family:var(--sans)!important;font-size:13px!important;font-weight:500!important;letter-spacing:.05em!important;text-transform:uppercase!important;color:rgba(49,49,48,.4)!important;padding:3px 0!important}
-.fs-sub a:hover{color:var(--ink)!important;opacity:1!important}
+.fs-menu-main{text-align:center;padding:0 40px}
+.fs-menu-main .nav-item{display:block;font-family:var(--serif);font-size:40px;font-weight:400;letter-spacing:-.03em;padding:4px 0;opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease,color .2s;cursor:pointer;background:none;border:0;color:inherit;width:100%}
+body.menu-open .fs-menu-main .nav-item{opacity:1;transform:none}
+.fs-menu-main .nav-item:hover{opacity:.5}
+.fs-menu-main .nav-item.has-sub::after{content:" ·"}
+.fs-menu-main .nav-item.muted{opacity:.48!important}
+.fs-menu-sub{text-align:center;padding:0 40px;display:none}
+.fs-menu-sub.active{display:block}
+.fs-menu-back{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);opacity:.5;cursor:pointer;background:none;border:0;padding:0 0 16px;display:inline-flex;align-items:center;gap:6px}
+.fs-menu-back:hover{opacity:1}
+.fs-menu-back::before{content:"‹";font-size:16px}
+.fs-menu-sub a{display:block;font-family:var(--serif);font-size:40px;font-weight:400;letter-spacing:-.03em;padding:4px 0;transition:opacity .2s}
+.fs-menu-sub a:hover{opacity:.5}
+.fs-menu-footer{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:center;gap:32px}
+.fs-menu-footer a{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);transition:opacity .2s}
+.fs-menu-footer a:hover{opacity:.5}
 
 /* 1. HERO — matches ennismore ~65vh */
 .hero{position:relative;height:65vh;min-height:400px;max-height:700px;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -204,38 +213,53 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 <nav class="header-nav">
 <a href="concepts.html">Our Brands</a>
 <a href="consulting.html">Develop with us</a>
-<a href="coming-soon.html">Studios</a>
+<a href="coming-soon.html">Expertise</a>
 <a href="coming-soon.html">Careers</a>
 </nav>
 <button class="hamburger" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
 </header>
 
-<!-- FULLSCREEN MENU -->
-<div class="fs-menu">
-<div class="fs-menu-col">
+<!-- FULLSCREEN MENU (ennismore-style centered popup) -->
+<div class="fs-menu" id="fsMenu">
+<div class="fs-menu-main" id="menuMain">
+<button class="nav-item has-sub" data-sub="about">About</button>
+<button class="nav-item has-sub" data-sub="concepts">Concepts</button>
+<a href="consulting.html" class="nav-item">Develop with us</a>
+<button class="nav-item has-sub" data-sub="expertise">Expertise</button>
+<button class="nav-item has-sub" data-sub="news">News</button>
+<a href="coming-soon.html" class="nav-item">Careers</a>
+</div>
+<div class="fs-menu-sub" id="sub-about">
+<button class="fs-menu-back" data-back>About</button>
 <a href="about.html">Discover 50 Eggs</a>
-<div class="fs-sub">
 <a href="about.html">Our Story</a>
 <a href="about.html">Leadership</a>
 </div>
-<a href="concepts.html">Concepts</a>
-<div class="fs-sub">
+<div class="fs-menu-sub" id="sub-concepts">
+<button class="fs-menu-back" data-back>Concepts</button>
+<a href="concepts.html">Explore All</a>
 <a href="concepts/wakuda.html">Wakuda</a>
 <a href="concepts/chica.html">Chica</a>
 <a href="concepts/spring-chicken.html">Spring Chicken</a>
 <a href="concepts/bonano-pizza.html">Bonano Pizza</a>
 <a href="concepts/champions.html">Champions</a>
 </div>
-<a href="consulting.html">Develop with us</a>
-<a href="coming-soon.html">Studios</a>
-<div class="fs-sub">
+<div class="fs-menu-sub" id="sub-expertise">
+<button class="fs-menu-back" data-back>Expertise</button>
+<a href="consulting.html">Consulting</a>
 <a href="coming-soon.html">Corporate Dining</a>
-<a href="coming-soon.html">Hospitality Consulting</a>
 <a href="coming-soon.html">Sports &amp; Venues</a>
 </div>
-<a href="coming-soon.html">Careers</a>
+<div class="fs-menu-sub" id="sub-news">
+<button class="fs-menu-back" data-back>News</button>
+<a href="coming-soon.html">Press Room</a>
+<a href="coming-soon.html">Stories</a>
+</div>
+<div class="fs-menu-footer">
 <a href="coming-soon.html">Contact</a>
+<a href="about.html">About</a>
+<a href="coming-soon.html">Terms &amp; Policies</a>
 </div>
 </div>
 
@@ -417,7 +441,7 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 <a href="coming-soon.html">Contact</a>
 <a href="about.html">About</a>
 <a href="concepts.html">Concepts</a>
-<a href="coming-soon.html">Studios</a>
+<a href="coming-soon.html">Expertise</a>
 </div>
 <div class="foot-social">
 <a href="https://www.instagram.com/50eggsinc/" target="_blank" rel="noopener">Instagram</a>
@@ -430,7 +454,10 @@ body.menu-open .fs-menu-col a{opacity:1;transform:none}
 
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#')e.preventDefault()});
-document.getElementById('menuBtn').addEventListener('click',function(){document.body.classList.toggle('menu-open')});
+document.getElementById('menuBtn').addEventListener('click',function(){document.body.classList.toggle('menu-open');resetMenu()});
+function resetMenu(){document.getElementById('menuMain').style.display='';document.querySelectorAll('.fs-menu-sub').forEach(function(s){s.classList.remove('active')});document.querySelectorAll('.nav-item').forEach(function(i){i.classList.remove('muted')})}
+document.querySelectorAll('[data-sub]').forEach(function(btn){btn.addEventListener('click',function(){var id='sub-'+this.getAttribute('data-sub');document.getElementById('menuMain').style.display='none';document.getElementById(id).classList.add('active')})});
+document.querySelectorAll('[data-back]').forEach(function(btn){btn.addEventListener('click',function(){this.closest('.fs-menu-sub').classList.remove('active');document.getElementById('menuMain').style.display=''})});
 
 var last=0,header=document.getElementById('header');
 window.addEventListener('scroll',function(){var y=window.scrollY;header.classList.toggle('scrolled',y>50);header.classList.toggle('hide',y>last&&y>200);last=y});
