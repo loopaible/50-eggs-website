@@ -5,14 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <meta name="robots" content="noindex,nofollow"/>
 <title>50 Eggs Hospitality Group</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
 <style>
+@font-face{font-family:"Four Seasons";src:url("fonts/FourSeasons-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Spezia Sans";src:url("fonts/SpeziaWeb-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Spezia Sans";src:url("fonts/SpeziaWeb-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 
-:root{--bg:#f7f2ed;--ink:#3c6a9e;--white:#f7f2ed;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Spezia Sans",Helvetica,Arial,sans-serif;--max:1440px;--pad:24px;--dark:#2d3130}
+:root{--bg:#f7f2ed;--ink:#3c6a9e;--white:#f7f2ed;--serif:"Four Seasons",Georgia,"Times New Roman",serif;--sans:"Spezia Sans",Helvetica,Arial,sans-serif;--max:1440px;--pad:24px;--dark:#2d3130}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -57,11 +55,19 @@ em{font-weight:300;font-style:italic}
 .desktop-nav>li{position:relative;list-style:none}
 .desktop-nav>li>a,.desktop-nav>li>button{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);transition:opacity .2s;background:none;border:0;cursor:pointer;padding:0}
 .desktop-nav>li>a:hover,.desktop-nav>li>button:hover{opacity:.5}
-.desktop-nav .dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s;z-index:200;min-width:280px}
+.desktop-nav .dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s;z-index:200}
 .desktop-nav>li:hover .dropdown{opacity:1;visibility:visible;pointer-events:all}
-.dropdown-inner{background:var(--bg);border:1px solid rgba(49,49,48,.08);padding:24px 28px;display:flex;flex-direction:column;gap:4px}
-.dropdown-inner a{font-family:var(--serif);font-size:20px;font-weight:300;letter-spacing:-.01em;padding:6px 0;transition:opacity .2s;white-space:nowrap}
-.dropdown-inner a:hover{opacity:.5}
+.dropdown-inner{background:var(--bg);border:1px solid rgba(49,49,48,.08);padding:20px;display:flex;gap:20px}
+.dropdown-item{display:flex;flex-direction:column;width:220px;text-decoration:none;color:var(--ink);transition:opacity .2s}
+.dropdown-item:hover{opacity:.7}
+.dropdown-item img{width:100%;aspect-ratio:350/260;object-fit:cover;margin-bottom:12px}
+.dropdown-item .dd-title{font-family:var(--serif);font-size:22px;font-weight:300;letter-spacing:-.01em;line-height:1.3;margin-bottom:4px}
+.dropdown-item .dd-sub{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:rgba(49,49,48,.5);margin-bottom:10px}
+.dropdown-item .dd-btn{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(49,49,48,.2);padding:8px 16px;display:inline-block;text-align:center;transition:border-color .2s}
+.dropdown-item:hover .dd-btn{border-color:var(--ink)}
+.dropdown-simple{background:var(--bg);border:1px solid rgba(49,49,48,.08);padding:24px 28px;display:flex;flex-direction:column;gap:4px;min-width:220px}
+.dropdown-simple a{font-family:var(--serif);font-size:20px;font-weight:300;letter-spacing:-.01em;padding:6px 0;transition:opacity .2s;white-space:nowrap}
+.dropdown-simple a:hover{opacity:.5}
 @media(min-width:1025px){.desktop-nav{display:flex}.hamburger{display:none}}
 
 /* HAMBURGER (mobile only) */
@@ -223,34 +229,70 @@ body.menu-open .fs-menu-main .nav-item{opacity:1;transform:none}
 <li>
 <button>About</button>
 <div class="dropdown"><div class="dropdown-inner">
-<a href="about.html">Discover 50 Eggs</a>
-<a href="about.html">Our Story</a>
-<a href="about.html">Leadership</a>
+<a href="about.html" class="dropdown-item">
+<img src="../img/Homepage/Hero%20Carousel/image%204.webp" alt="Discover 50 Eggs"/>
+<span class="dd-title">Discover<br>50 Eggs</span>
+<span class="dd-sub">Our Vision</span>
+<span class="dd-btn">Discover More</span>
+</a>
+<a href="about.html" class="dropdown-item">
+<img src="../img/Homepage/multi-concept%20hospitality%20group%20section/image%202.webp" alt="Our Story"/>
+<span class="dd-title">Our Story &amp;<br>Leadership</span>
+<span class="dd-sub">The Team</span>
+<span class="dd-btn">Discover More</span>
+</a>
 </div></div>
 </li>
 <li>
 <button>Concepts</button>
 <div class="dropdown"><div class="dropdown-inner">
-<a href="concepts.html">Explore All</a>
-<a href="concepts/wakuda.html">Wakuda</a>
-<a href="concepts/chica.html">Chica</a>
-<a href="concepts/spring-chicken.html">Spring Chicken</a>
-<a href="concepts/bonano-pizza.html">Bonano Pizza</a>
-<a href="concepts/champions.html">Champions</a>
+<a href="concepts/wakuda.html" class="dropdown-item">
+<img src="../img/WAKUDA/WAKUDA%20Images%20for%20Concept%20Page%20Carousel/image%201.webp" alt="Wakuda"/>
+<span class="dd-title">Wakuda</span>
+<span class="dd-sub">Japanese Cuisine</span>
+<span class="dd-btn">Discover More</span>
+</a>
+<a href="concepts/chica.html" class="dropdown-item">
+<img src="../img/CHICA/CHICA%20Images%20for%20Concept%20Page%20Carousel/image%201.webp" alt="Chica"/>
+<span class="dd-title">Chica</span>
+<span class="dd-sub">Latin Cuisine</span>
+<span class="dd-btn">Discover More</span>
+</a>
+<a href="concepts.html" class="dropdown-item">
+<img src="../img/Homepage/multi-concept%20hospitality%20group%20section/image%201.webp" alt="All Concepts"/>
+<span class="dd-title">Explore<br>All Concepts</span>
+<span class="dd-sub">Our Brands</span>
+<span class="dd-btn">Discover More</span>
+</a>
 </div></div>
 </li>
 <li><a href="consulting.html">Develop with us</a></li>
 <li>
 <button>Expertise</button>
 <div class="dropdown"><div class="dropdown-inner">
-<a href="consulting.html">Consulting</a>
-<a href="coming-soon.html">Corporate Dining</a>
-<a href="coming-soon.html">Sports &amp; Venues</a>
+<a href="consulting.html" class="dropdown-item">
+<img src="../preview/assets/service-2.webp" alt="Consulting"/>
+<span class="dd-title">Hospitality<br>Consulting</span>
+<span class="dd-sub">Strategic Vision</span>
+<span class="dd-btn">Discover More</span>
+</a>
+<a href="coming-soon.html" class="dropdown-item">
+<img src="../preview/assets/service-1.webp" alt="Corporate Dining"/>
+<span class="dd-title">Corporate<br>Dining</span>
+<span class="dd-sub">Elevated Experiences</span>
+<span class="dd-btn">Discover More</span>
+</a>
+<a href="coming-soon.html" class="dropdown-item">
+<img src="../preview/assets/service-3.webp" alt="Sports &amp; Venues"/>
+<span class="dd-title">Sports &amp;<br>Venues</span>
+<span class="dd-sub">Premium Destinations</span>
+<span class="dd-btn">Discover More</span>
+</a>
 </div></div>
 </li>
 <li>
 <button>News</button>
-<div class="dropdown"><div class="dropdown-inner">
+<div class="dropdown"><div class="dropdown-simple">
 <a href="coming-soon.html">Press Room</a>
 <a href="coming-soon.html">Stories</a>
 </div></div>
