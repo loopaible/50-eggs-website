@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <meta name="robots" content="noindex,nofollow"/>
 <title>50 Eggs Hospitality Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
 <style>
-@font-face{font-family:"Four Seasons";src:url("fonts/FourSeasons-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Spezia Sans";src:url("fonts/SpeziaWeb-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Spezia Sans";src:url("fonts/SpeziaWeb-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 
-:root{--bg:#f7f2ed;--ink:#3c6a9e;--white:#f7f2ed;--serif:"Four Seasons",Georgia,"Times New Roman",serif;--sans:"Spezia Sans",Helvetica,Arial,sans-serif;--max:1440px;--pad:24px;--dark:#2d3130}
+:root{--bg:#f7f2ed;--ink:#3c6a9e;--white:#f7f2ed;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Spezia Sans",Helvetica,Arial,sans-serif;--max:1440px;--pad:24px;--dark:#2d3130}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -43,30 +45,33 @@ em{font-weight:300;font-style:italic}
 .s-20{font-size:20px;line-height:28px;letter-spacing:-.01em}
 }
 
-/* HEADER */
-.header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:center;height:72px;padding:0 var(--pad);background:transparent;transition:background .3s,transform .4s ease}
+/* HEADER — taller bar with thin bottom line like ennismore */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:center;height:90px;padding:0 var(--pad);background:transparent;transition:background .3s,transform .4s ease}
+.header::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:rgba(49,49,48,.12);transition:background .3s}
 .header.scrolled{background:var(--bg)}
 .header.hide{transform:translateY(-100%)}
+.header.nav-open{background:var(--bg)}
+.header.nav-open::after{background:var(--ink)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:var(--max)}
 .header-logo img{height:40px;width:auto}
 
-/* DESKTOP NAV (ennismore-style hover dropdowns) */
-.desktop-nav{display:none;align-items:center;gap:32px;position:relative}
-.desktop-nav>li{position:relative;list-style:none}
+/* DESKTOP NAV — ennismore-style full-width hover dropdowns */
+.desktop-nav{display:none;align-items:center;gap:36px;position:static}
+.desktop-nav>li{position:static;list-style:none}
 .desktop-nav>li>a,.desktop-nav>li>button{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);transition:opacity .2s;background:none;border:0;cursor:pointer;padding:0}
 .desktop-nav>li>a:hover,.desktop-nav>li>button:hover{opacity:.5}
-.desktop-nav .dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s;z-index:200}
+.desktop-nav .dropdown{position:absolute;top:90px;left:0;right:0;padding:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s;z-index:200;background:var(--bg);border-top:1px solid var(--ink)}
 .desktop-nav>li:hover .dropdown{opacity:1;visibility:visible;pointer-events:all}
-.dropdown-inner{background:var(--bg);border:1px solid rgba(49,49,48,.08);padding:20px;display:flex;gap:20px}
-.dropdown-item{display:flex;flex-direction:column;width:220px;text-decoration:none;color:var(--ink);transition:opacity .2s}
+.dropdown-inner{max-width:var(--max);margin:0 auto;padding:40px var(--pad);display:flex;gap:28px;justify-content:center}
+.dropdown-item{display:flex;flex-direction:column;width:240px;text-decoration:none;color:var(--ink);transition:opacity .2s}
 .dropdown-item:hover{opacity:.7}
-.dropdown-item img{width:100%;aspect-ratio:350/260;object-fit:cover;margin-bottom:12px}
+.dropdown-item img{width:100%;aspect-ratio:350/260;object-fit:cover;margin-bottom:14px}
 .dropdown-item .dd-title{font-family:var(--serif);font-size:22px;font-weight:300;letter-spacing:-.01em;line-height:1.3;margin-bottom:4px}
-.dropdown-item .dd-sub{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:rgba(49,49,48,.5);margin-bottom:10px}
+.dropdown-item .dd-sub{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:rgba(49,49,48,.5);margin-bottom:12px}
 .dropdown-item .dd-btn{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(49,49,48,.2);padding:8px 16px;display:inline-block;text-align:center;transition:border-color .2s}
 .dropdown-item:hover .dd-btn{border-color:var(--ink)}
-.dropdown-simple{background:var(--bg);border:1px solid rgba(49,49,48,.08);padding:24px 28px;display:flex;flex-direction:column;gap:4px;min-width:220px}
-.dropdown-simple a{font-family:var(--serif);font-size:20px;font-weight:300;letter-spacing:-.01em;padding:6px 0;transition:opacity .2s;white-space:nowrap}
+.dropdown-simple{max-width:var(--max);margin:0 auto;padding:40px var(--pad);display:flex;gap:40px;justify-content:center}
+.dropdown-simple a{font-family:var(--serif);font-size:22px;font-weight:300;letter-spacing:-.01em;padding:6px 0;transition:opacity .2s;white-space:nowrap}
 .dropdown-simple a:hover{opacity:.5}
 @media(min-width:1025px){.desktop-nav{display:flex}.hamburger{display:none}}
 
@@ -545,6 +550,11 @@ document.querySelectorAll('[data-back]').forEach(function(btn){btn.addEventListe
 
 var last=0,header=document.getElementById('header');
 window.addEventListener('scroll',function(){var y=window.scrollY;header.classList.toggle('scrolled',y>50);header.classList.toggle('hide',y>last&&y>200);last=y});
+
+document.querySelectorAll('.desktop-nav>li').forEach(function(li){
+li.addEventListener('mouseenter',function(){if(this.querySelector('.dropdown'))header.classList.add('nav-open')});
+li.addEventListener('mouseleave',function(){header.classList.remove('nav-open')});
+});
 
 var track=document.getElementById('brandsTrack');
 document.getElementById('prevBtn').addEventListener('click',function(){track.scrollBy({left:-440,behavior:'smooth'})});

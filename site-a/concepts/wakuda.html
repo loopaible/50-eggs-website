@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <meta name="robots" content="noindex,nofollow"/>
 <title>Wakuda | 50 Eggs Hospitality Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
 <style>
-@font-face{font-family:"Four Seasons";src:url("../fonts/FourSeasons-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Spezia Sans";src:url("../fonts/SpeziaWeb-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Spezia Sans";src:url("../fonts/SpeziaWeb-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 
-:root{--bg:#f7f2ed;--ink:#3c6a9e;--white:#f7f2ed;--serif:"Four Seasons",Georgia,"Times New Roman",serif;--sans:"Spezia Sans",Helvetica,Arial,sans-serif;--max:1440px;--pad:24px}
+:root{--bg:#f7f2ed;--ink:#3c6a9e;--white:#f7f2ed;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Spezia Sans",Helvetica,Arial,sans-serif;--max:1440px;--pad:24px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:24px;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:hiddenfont-weight:300;}
@@ -214,6 +216,11 @@ function resetMenu(){document.getElementById('menuMain').style.display='';docume
 document.querySelectorAll('[data-sub]').forEach(function(btn){btn.addEventListener('click',function(){var id='sub-'+this.getAttribute('data-sub');document.getElementById('menuMain').style.display='none';document.getElementById(id).classList.add('active')})});
 document.querySelectorAll('[data-back]').forEach(function(btn){btn.addEventListener('click',function(){this.closest('.fs-menu-sub').classList.remove('active');document.getElementById('menuMain').style.display=''})});
 var last=0,header=document.getElementById('header');window.addEventListener('scroll',function(){var y=window.scrollY;header.classList.toggle('scrolled',y>50);header.classList.toggle('hide',y>last&&y>200);last=y});
+
+document.querySelectorAll('.desktop-nav>li').forEach(function(li){
+li.addEventListener('mouseenter',function(){if(this.querySelector('.dropdown'))header.classList.add('nav-open')});
+li.addEventListener('mouseleave',function(){header.classList.remove('nav-open')});
+});
 var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(function(el){obs.observe(el)});
 </script>

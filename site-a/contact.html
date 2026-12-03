@@ -104,6 +104,11 @@ body.menu-open .nav-toggle span:nth-child(1){transform:translateY(8.25px) rotate
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#')e.preventDefault()});
 document.getElementById('menuBtn').addEventListener('click',function(){document.body.classList.toggle('menu-open')});
 var last=0,nav=document.getElementById('nav');window.addEventListener('scroll',function(){var y=window.scrollY;nav.classList.toggle('hide',y>last&&y>80);last=y});
+
+document.querySelectorAll('.desktop-nav>li').forEach(function(li){
+li.addEventListener('mouseenter',function(){if(this.querySelector('.dropdown'))header.classList.add('nav-open')});
+li.addEventListener('mouseleave',function(){header.classList.remove('nav-open')});
+});
 var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(function(el){obs.observe(el)});
 </script>
