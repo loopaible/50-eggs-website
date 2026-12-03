@@ -78,15 +78,16 @@ body:not(.header-scrolled) .header:not(.scrolled):not(.nav-open) .header-logo im
 .dropdown-simple{max-width:1100px;margin:0 auto;padding:52px 40px 56px;display:flex;gap:48px;justify-content:center}
 .dropdown-simple a{font-family:var(--serif);font-size:24px;font-weight:300;letter-spacing:-.01em;padding:6px 0;transition:opacity .2s;white-space:nowrap}
 .dropdown-simple a:hover{opacity:.5}
-@media(min-width:1025px){.desktop-nav{display:flex}.hamburger{display:none}}
 
 /* HAMBURGER (mobile only) */
 .hamburger{width:24px;height:14px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;z-index:200}
-.hamburger span{display:block;height:1.5px;background:var(--ink);transition:transform .3s ease,opacity .2s}
+.hamburger span{display:block;height:1.5px;background:#fff;transition:transform .3s ease,opacity .2s,background .3s}
+.header.scrolled .hamburger span,.header.nav-open .hamburger span{background:var(--ink)}
 body.menu-open .hamburger span:nth-child(1){transform:translateY(6.25px) rotate(45deg)}
 body.menu-open .hamburger span:nth-child(2){opacity:0}
 body.menu-open .hamburger span:nth-child(3){transform:translateY(-6.25px) rotate(-45deg)}
 body.menu-open .header{background:var(--bg)}
+@media(min-width:1025px){.desktop-nav{display:flex}.hamburger{display:none}}
 
 /* FULLSCREEN MENU (mobile) */
 .fs-menu{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s ease}
